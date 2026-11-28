@@ -4,7 +4,7 @@ The official Docker image for [CPalius CMF](https://github.com/CPalius/CPalius-C
 It is a modular content management framework built on PHP 8.4 and Symfony.
 
 ```
-ghcr.io/cpalius/cpalius:2.2.72
+ghcr.io/cpalius/cpalius:2.2.73
 ```
 
 The image contains PHP 8.4, Apache and the official release package.

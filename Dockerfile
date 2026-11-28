@@ -2,8 +2,8 @@ FROM php:8.4-apache
 
 # The release package from the official update server, pinned by its SHA-256.
 # To ship a new version, change both values (they are in latest.json).
-ARG CPALIUS_VERSION=2.2.72
-ARG CPALIUS_SHA256=9f9e2664a8f713442cd1286750f3dc720fbeb3278ff1656cfe600d17d05da27f
+ARG CPALIUS_VERSION=2.2.73
+ARG CPALIUS_SHA256=d81320722b8c109a298bf723b7886d645c0c64a7369a2397db4e95f51cabb42d
 
 LABEL org.opencontainers.image.title="CPalius CMF" \
       org.opencontainers.image.version="${CPALIUS_VERSION}" \
