@@ -1,0 +1,25 @@
+services:
+  cpalius:
+    image: ghcr.io/cpalius/cpalius:2.2.72
+    ports:
+      - "8080:80"
+    volumes:
+      - cpalius_html:/var/www/html
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: cpalius
+      MYSQL_USER: cpalius
+      MYSQL_PASSWORD: ${CPALIUS_DB_PASSWORD:?set CPALIUS_DB_PASSWORD in .env}
+      MYSQL_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - cpalius_db:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  cpalius_html:
+  cpalius_db:
