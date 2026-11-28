@@ -13,9 +13,14 @@ LABEL org.opencontainers.image.title="CPalius CMF" \
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
-        libicu-dev libzip-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev libwebp-dev unzip; \
+        libicu-dev libzip-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev libwebp-dev unzip \
+        libmemcached-dev zlib1g-dev libssl-dev; \
     docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp; \
     docker-php-ext-install -j"$(nproc)" pdo_mysql intl zip gd opcache; \
+    # The production cache config (cp-core/config/packages/cache.yaml) needs both.
+    yes '' | pecl install redis memcached; \
+    docker-php-ext-enable redis memcached; \
+    rm -rf /tmp/pear; \
     rm -rf /var/lib/apt/lists/*
 
 RUN set -eux; \

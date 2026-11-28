@@ -5,7 +5,7 @@
   "logo_url": "https://raw.githubusercontent.com/CPalius/CPalius-Core/main/public/CPalius.png",
   "image": "ghcr.io/cpalius/cpalius",
   "default_tag": "2.2.72",
-  "image_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image_digest": "sha256:0be27608b60df1765f324f4de411b6bc0cc4640758f0d0eaf87022457eb27bc6",
   "categories": ["cms", "blog", "web"],
   "ports": [
     { "host": 8090, "container": 80, "protocol": "tcp", "description": "HTTP web interface" }
@@ -14,7 +14,8 @@
     { "key": "CPALIUS_DB_HOST", "default": "{{slug}}-db", "required": true, "secret": false, "description": "Database host to enter in the installer" },
     { "key": "CPALIUS_DB_NAME", "default": "cpalius", "required": true, "secret": false, "description": "Database name to enter in the installer" },
     { "key": "CPALIUS_DB_USER", "default": "cpalius", "required": true, "secret": false, "description": "Database user to enter in the installer" },
-    { "key": "CPALIUS_DB_PASSWORD", "default": "", "required": true, "secret": true, "description": "Database password (auto-generated)" }
+    { "key": "CPALIUS_DB_PASSWORD", "default": "", "required": true, "secret": true, "description": "Database password (auto-generated)" },
+    { "key": "REDIS_URL", "default": "redis://{{slug}}-cache:6379", "required": true, "secret": false, "description": "Redis cache used by CPalius" }
   ],
   "volumes": [
     { "source": "{{slug}}_html", "target": "/var/www/html", "description": "CPalius files, settings, modules, themes and uploads" }
@@ -33,6 +34,15 @@
       "volumes": [
         { "source": "{{slug}}_db_data", "target": "/var/lib/mysql", "description": "MySQL data" }
       ],
+      "ports": [],
+      "command": ""
+    },
+    {
+      "name_suffix": "cache",
+      "image": "redis:8.12.0-alpine",
+      "digest": "sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483",
+      "env_vars": [],
+      "volumes": [],
       "ports": [],
       "command": ""
     }

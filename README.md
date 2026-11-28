@@ -60,8 +60,9 @@ panels/<panel>/                             a panel's own install recipe (same i
 | Updates | Install them from the admin panel (**Updates**). Your files stay on the volume. A new image tag matters only for new installs. |
 | Scheduled tasks | `cp:cron:run` runs inside the container once a minute after installation. To turn it off, set `CPALIUS_CRON=0` and use an external cron instead. |
 | PHP | `memory_limit 512M`, `upload_max_filesize 64M`, OPcache enabled |
-| Extensions | pdo_mysql, intl, zip, gd (jpeg/webp/freetype), opcache, plus the PHP standard set |
+| Extensions | pdo_mysql, intl, zip, gd (jpeg/webp/freetype), opcache, redis, memcached, plus the PHP standard set |
 | Database | MySQL 8.0+ or MariaDB 10.6+ |
+| Cache | Redis. Set its address in `REDIS_URL` (and `MEMCACHED_DSN` if you use Memcached); on first start it is written into the installer's `.env` |
 
 ## Backup
 

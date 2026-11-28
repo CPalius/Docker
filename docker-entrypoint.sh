@@ -8,6 +8,13 @@ APP=/var/www/html
 if [ ! -e "$APP/public/index.php" ]; then
     echo "CPalius: copying release files into $APP"
     cp -a /usr/src/cpalius/. "$APP/"
+    # The installer builds .env from .env.example; point it at the stack's services.
+    if [ -n "${REDIS_URL:-}" ]; then
+        sed -i "s#^REDIS_URL=.*#REDIS_URL=${REDIS_URL}#" "$APP/.env.example"
+    fi
+    if [ -n "${MEMCACHED_DSN:-}" ]; then
+        sed -i "s#^MEMCACHED_DSN=.*#MEMCACHED_DSN=${MEMCACHED_DSN}#" "$APP/.env.example"
+    fi
     chown -R www-data:www-data "$APP"
 fi
 

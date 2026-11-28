@@ -3,10 +3,17 @@ services:
     image: ghcr.io/cpalius/cpalius:2.2.72
     ports:
       - "8080:80"
+    environment:
+      REDIS_URL: redis://redis:6379
     volumes:
       - cpalius_html:/var/www/html
     depends_on:
       - db
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:8-alpine
     restart: unless-stopped
 
   db:
