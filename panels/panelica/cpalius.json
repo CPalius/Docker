@@ -4,7 +4,7 @@
   "description": "Modular PHP 8.4 / Symfony content management framework: pages, blog, forum, media, menus, themes and a module store, with a built-in web installer and one-click updates",
   "logo_url": "https://raw.githubusercontent.com/CPalius/CPalius-Core/main/public/CPalius.png",
   "image": "ghcr.io/cpalius/cpalius",
-  "default_tag": "2.6.4",
+  "default_tag": "2.6.5",
   "image_digest": "sha256:865f9bb6e66f68c89170a3c109f722b6cd861bffeb3c48d8e02792dd1def3f0f",
   "categories": ["cms", "blog", "web"],
   "ports": [
