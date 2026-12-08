@@ -4,7 +4,7 @@ The official Docker image for [CPalius CMF](https://github.com/CPalius/CPalius-C
 It is a modular content management framework built on PHP 8.4 and Symfony.
 
 ```
-ghcr.io/cpalius/cpalius:2.6.3
+ghcr.io/cpalius/cpalius:2.6.4
 ```
 
 The image contains PHP 8.4, Apache and the official release package.
@@ -62,7 +62,7 @@ panels/<panel>/                             a panel's own install recipe (same i
 | PHP | `memory_limit 512M`, `upload_max_filesize 64M`, OPcache enabled |
 | Extensions | pdo_mysql, intl, zip, gd (jpeg/webp/freetype), opcache, redis, memcached, plus the PHP standard set |
 | Database | MySQL 8.0+ or MariaDB 10.6+ |
-| Cache | Redis. Set its address in `REDIS_URL` (and `MEMCACHED_DSN` if you use Memcached); on first start it is written into the installer's `.env` |
+| Cache | Files by default. If `REDIS_URL` (or `MEMCACHED_DSN`) is set on first start, it is written into the installer's `.env` and that backend is switched on |
 
 ## Backup
 
