@@ -5,7 +5,7 @@
   "logo_url": "https://raw.githubusercontent.com/CPalius/CPalius-Core/main/public/CPalius.png",
   "image": "ghcr.io/cpalius/cpalius",
   "default_tag": "2.6.3",
-  "image_digest": "sha256:eafda92874feb9fd06c88b47dedbeca3976f65d01073bacc41eb6fdf6ddff415",
+  "image_digest": "sha256:7ae1818344087c5155ffa0efe6812a16781c207fe92e2621abb59a82546697e7",
   "categories": ["cms", "blog", "web"],
   "ports": [
     { "host": 8090, "container": 80, "protocol": "tcp", "description": "HTTP web interface" }
