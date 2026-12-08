@@ -2,8 +2,8 @@ FROM php:8.4-apache
 
 # The release package from the official update server, pinned by its SHA-256.
 # To ship a new version, change both values (they are in latest.json).
-ARG CPALIUS_VERSION=2.6.2
-ARG CPALIUS_SHA256=899a8b6b34cd512bd66e27f4460f53d0a3ecae0faa0400954a2dd30e51f12b9b
+ARG CPALIUS_VERSION=2.6.3
+ARG CPALIUS_SHA256=b0f7eea2e5ddbcc7f472793f01a59dc6a3af041e839ea0ca617a26e3ee074fd5
 
 LABEL org.opencontainers.image.title="CPalius CMF" \
       org.opencontainers.image.version="${CPALIUS_VERSION}" \
@@ -24,7 +24,7 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/*
 
 RUN set -eux; \
-    curl -fsSL -o /tmp/cpalius.zip "https://com.net.tr/CPalius/packages/cpalius-${CPALIUS_VERSION}.zip"; \
+    curl -fsSL -o /tmp/cpalius.zip "https://github.com/CPalius/CPalius-Core/releases/download/v${CPALIUS_VERSION}/cpalius-${CPALIUS_VERSION}.zip"; \
     echo "${CPALIUS_SHA256}  /tmp/cpalius.zip" | sha256sum -c -; \
     unzip -q /tmp/cpalius.zip -d /usr/src; \
     rm /tmp/cpalius.zip; \

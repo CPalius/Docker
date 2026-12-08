@@ -4,7 +4,7 @@ The official Docker image for [CPalius CMF](https://github.com/CPalius/CPalius-C
 It is a modular content management framework built on PHP 8.4 and Symfony.
 
 ```
-ghcr.io/cpalius/cpalius:2.6.2
+ghcr.io/cpalius/cpalius:2.6.3
 ```
 
 The image contains PHP 8.4, Apache and the official release package.
@@ -79,7 +79,7 @@ docker run --rm -v cpalius_html:/data -v "$PWD":/backup alpine tar czf /backup/c
 docker build -t cpalius:local .
 ```
 
-To ship a new version, change `CPALIUS_VERSION` and `CPALIUS_SHA256` in the `Dockerfile`. The values are in [latest.json](https://com.net.tr/CPalius/latest.json).
+To ship a new version, change `CPALIUS_VERSION` and `CPALIUS_SHA256` in the `Dockerfile`. The values are in [latest.json](https://github.com/CPalius/CPalius-Core/releases/latest/download/latest.json).
 A push to `main` builds the image with GitHub Actions and publishes it to `ghcr.io/cpalius/cpalius` with the tags `X.Y.Z`, `X.Y` and `latest`.
 
 ## License

@@ -1,6 +1,6 @@
 services:
   cpalius:
-    image: ghcr.io/cpalius/cpalius:2.6.2
+    image: ghcr.io/cpalius/cpalius:2.6.3
     ports:
       - "8080:80"
     environment:
